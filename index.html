@@ -2,8 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Калькулятор метаболитов эстрогенов</title>
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="app-icon-32.png">
+<link rel="icon" type="image/svg+xml" href="app-icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="app-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -271,19 +276,26 @@ textarea#salConcl { width: 100%; min-height: 300px; font-family: var(--font-mono
   textarea#salConcl { min-height: 260px; }
 }
 </style>
+<link rel="stylesheet" href="apple-theme.css">
+<link rel="stylesheet" href="apple-app.css">
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z M14 3.5V8h4 M11.5 17V10.5 M8.5 13.5l3-3 3 3"/></symbol><symbol id="i-patient" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 20v-2a7.5 7.5 0 0 1 15 0v2Z"/></symbol><symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6 M10 3v7l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3 M8 14h8"/><circle cx="11" cy="17" r=".7" fill="currentColor" stroke="none"/></symbol><symbol id="i-droplet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8C9 7 5 11.3 5 15.2a7 7 0 0 0 14 0C19 11.3 15 7 12 2.8Z M8.5 15.5a3.5 3.5 0 0 0 3.5 3.5"/></symbol><symbol id="i-dna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 5 10 7 10 12 0 2.5-1.6 4.5-3 6 M17 3c0 5-10 7-10 12 0 2.5 1.6 4.5 3 6 M8 5h8 M9 9h6 M9 14h6 M8 18h8"/></symbol><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v15h16 M7 15l4-5 4 3 5-7"/><circle cx="11" cy="10" r=".7" fill="currentColor"/><circle cx="15" cy="13" r=".7" fill="currentColor"/></symbol><symbol id="i-pathway" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="5" rx="1.3"/><rect x="2.5" y="16.5" width="5" height="5" rx="1.3"/><rect x="9.5" y="16.5" width="5" height="5" rx="1.3"/><rect x="16.5" y="16.5" width="5" height="5" rx="1.3"/><path d="M12 7.5v9 M5 16.5V12h14v4.5"/></symbol><symbol id="i-ratio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.7"/><circle cx="17" cy="17" r="2.7"/><path d="M5 19 19 5"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m8 13 2 2 5-5 M8 18h8"/></symbol><symbol id="i-report" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z M14 3v5h4 M8 12h7 M8 15h7 M8 18h4"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 3 5 3 2.8 4v15c3-1 6-1 9.2 2 3.2-3 6.2-3 9.2-2V4C19 3 15 3 12 6Zm0 0v15"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v6c0 5-4 8-8 10-4-2-8-5-8-10V6Z M8.5 12l2.5 2.5 4.5-5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12 M7.5 10.5 12 15l4.5-4.5 M4 16v4h16v-4"/></symbol><symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 1 1 .8 8 M4 3v6h6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v9 M7.5 12h9"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5 19 19 M19 5l-1.5 1.5 M6.5 17.5 5 19"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15a8.8 8.8 0 0 1-11-11A9 9 0 1 0 20 15Z"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.7 2.7 5.3-5.4"/></symbol><symbol id="i-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.5a2 2 0 0 1 3.4 0l7.4 13a2 2 0 0 1-1.7 3H4.6a2 2 0 0 1-1.7-3Z M12 9v4"/><circle cx="12" cy="16.5" r=".8" fill="currentColor" stroke="none"/></symbol><symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 17V7 M8 11l4-4 4 4"/></symbol><symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10 M8 13l4 4 4-4"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".8" fill="currentColor" stroke="none"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-example" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8 M8 11h8 M8 15h3 M14 15h2 M8 18h3"/></symbol></svg>
+<div class="app-shell">
+<aside class="side">
+  <div class="brand"><img src="app-icon.svg" alt="" width="48" height="48"><div><b>Estrogen</b><small>Клинический калькулятор</small></div></div>
+  <nav class="tabs" role="tablist" aria-label="Разделы">
+    <a href="#calc" role="tab" id="tabBtnCalc" class="tab active" aria-selected="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-flask"/></svg><span>Калькулятор</span></a>
+    <a href="#saliva" role="tab" id="tabBtnSaliva" class="tab" aria-selected="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-droplet"/></svg><span>Слюна</span></a>
+    <a href="#schema" role="tab" id="tabBtnSchema" class="tab" aria-selected="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-pathway"/></svg><span>Схема</span></a>
+  </nav>
+  <div class="foot"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>Обработка бланков в браузере</span></div>
+</aside>
 <div class="wrap">
 
 <header class="top">
   <h1>Калькулятор метаболитов эстрогенов</h1>
 </header>
-
-<nav class="tabs" role="tablist" aria-label="Разделы">
-  <a href="#calc" role="tab" id="tabBtnCalc" class="tab active" aria-selected="true">Калькулятор</a>
-  <a href="#saliva" role="tab" id="tabBtnSaliva" class="tab" aria-selected="false">Слюна</a>
-  <a href="#schema" role="tab" id="tabBtnSchema" class="tab" aria-selected="false">Схема</a>
-</nav>
 
 <div id="tabCalc" class="tabpane">
 
@@ -291,9 +303,9 @@ textarea#salConcl { width: 100%; min-height: 300px; font-family: var(--font-mono
   <!-- LEFT: protocol -->
   <div style="display:grid; gap:20px;">
     <section class="card" aria-labelledby="h-imp">
-      <header><h2 id="h-imp">Загрузить бланк анализа</h2><span class="hint">PDF из лаборатории, скан или фото бланка</span></header>
+      <header><div class="head-title"><span class="tile" style="--tile:#007AFF" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-upload"/></svg></span><div class="head-text"><h2 id="h-imp">Загрузить бланк анализа</h2><span class="hint">PDF из лаборатории, скан или фото бланка</span></div></div></header>
       <div class="drop" id="drop">
-        <div class="btns"><label class="btn primary" for="impFile" style="cursor:pointer;">Выбрать файл</label><input type="file" id="impFile" accept="application/pdf,.pdf,image/*" class="hidden" multiple></div>
+        <div class="btns"><label class="btn primary" for="impFile" style="cursor:pointer;"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-upload"/></svg>Выбрать файл</label><input type="file" id="impFile" accept="application/pdf,.pdf,image/*" class="hidden" multiple></div>
         <p>или перетащите файлы сюда: можно сразу несколько, например анализ мочи и генетику. Файлы обрабатываются только в вашем браузере и никуда не отправляются.</p>
       </div>
       <div class="imp-status hidden" id="impStatus" role="status" aria-live="polite"></div>
@@ -318,7 +330,7 @@ textarea#salConcl { width: 100%; min-height: 300px; font-family: var(--font-mono
     </section>
 
     <section class="card" aria-labelledby="h-setup">
-      <header><h2 id="h-setup">1. Панель и пациент</h2></header>
+      <header><div class="head-title"><span class="tile" style="--tile:#5856D6" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-patient"/></svg></span><div class="head-text"><h2 id="h-setup">1. Панель и пациент</h2></div></div></header>
       <div class="controls">
         <label class="f" for="profile">Лаборатория / формат бланка
           <select id="profile"></select>
@@ -367,10 +379,10 @@ textarea#salConcl { width: 100%; min-height: 300px; font-family: var(--font-mono
 
     <section class="card" aria-labelledby="h-input">
       <header>
-        <h2 id="h-input">2. Результаты анализа</h2>
+        <div class="head-title"><span class="tile" style="--tile:#30B0C7" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-flask"/></svg></span><div class="head-text"><h2 id="h-input">2. Результаты анализа</h2></div></div>
         <div class="btns">
-          <button class="btn" id="btnExample" type="button">Заполнить пример</button>
-          <button class="btn" id="btnClear" type="button">Новый пациент</button>
+          <button class="btn" id="btnExample" type="button"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-example"/></svg>Заполнить пример</button>
+          <button class="btn" id="btnClear" type="button"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Новый пациент</button>
           <label style="display:flex; gap:6px; align-items:center; font-size:13px; color:var(--muted);"><input type="checkbox" id="showAll" style="accent-color:var(--accent);"> все показатели</label>
         </div>
       </header>
@@ -390,8 +402,8 @@ textarea#salConcl { width: 100%; min-height: 300px; font-family: var(--font-mono
     </section>
 
     <section class="card" aria-labelledby="h-gen">
-      <header><h2 id="h-gen">Генетика ферментов биотрансформации</h2>
-        <div class="btns"><label class="btn" for="impFile2" style="cursor:pointer;">Загрузить PDF генетики</label><input type="file" id="impFile2" accept="application/pdf,.pdf,image/*" class="hidden"><button class="btn" type="button" id="btnGenClear">Сбросить</button></div>
+      <header><div class="head-title"><span class="tile" style="--tile:#AF52DE" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-dna"/></svg></span><div class="head-text"><h2 id="h-gen">Генетика ферментов биотрансформации</h2></div></div>
+        <div class="btns"><label class="btn" for="impFile2" style="cursor:pointer;"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-upload"/></svg>Загрузить PDF генетики</label><input type="file" id="impFile2" accept="application/pdf,.pdf,image/*" class="hidden"><button class="btn" type="button" id="btnGenClear"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg>Сбросить</button></div>
       </header>
       <div id="genSum" class="gen-sum"></div>
       <div id="geneList" class="genes"></div>
@@ -400,7 +412,7 @@ textarea#salConcl { width: 100%; min-height: 300px; font-family: var(--font-mono
 
   <!-- RIGHT: interpretation -->
   <aside class="card sticky" aria-labelledby="h-sum">
-    <header><h2 id="h-sum">3. Профиль метаболизма</h2><span class="hint" id="sumHint"></span></header>
+    <header><div class="head-title"><span class="tile" style="--tile:#5856D6" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg></span><div class="head-text"><h2 id="h-sum">3. Профиль метаболизма</h2><span class="hint" id="sumHint"></span></div></div></header>
     <div class="chips" id="chips"></div>
     <div style="display:grid; gap:8px;">
       <h3>Фаза I: распределение гидроксилирования</h3>
@@ -421,7 +433,7 @@ textarea#salConcl { width: 100%; min-height: 300px; font-family: var(--font-mono
 
 <section style="display:grid; gap:14px;" aria-labelledby="h-rec">
   <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
-    <h2 id="h-rec">4. Рекомендации</h2>
+    <div class="head-title"><span class="tile" style="--tile:#007AFF" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span><div class="head-text"><h2 id="h-rec">4. Рекомендации</h2></div></div>
     <span class="hidden">Метки доказательности: <span class="ev">РКИ</span> рандомизированные исследования по биомаркеру · <span class="ev">набл.</span> наблюдательные данные · <span class="ev">мех.</span> механистические / доклинические · <span class="ev">практ.</span> клиническая практика</span>
   </div>
   <div id="banners" style="display:grid; gap:8px;"></div>
@@ -429,12 +441,12 @@ textarea#salConcl { width: 100%; min-height: 300px; font-family: var(--font-mono
 </section>
 
 <section class="card" aria-labelledby="h-concl">
-  <header><h2 id="h-concl">5. Проект заключения</h2><div class="btns"><button class="btn primary" id="btnCopy" type="button">Скопировать текст</button><span id="copyMsg" style="font-size:13px; color:var(--ok);"></span></div></header>
+  <header><div class="head-title"><span class="tile" style="--tile:#5856D6" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-report"/></svg></span><div class="head-text"><h2 id="h-concl">5. Проект заключения</h2></div></div><div class="btns"><button class="btn primary" id="btnCopy" type="button"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Скопировать текст</button><span id="copyMsg" style="font-size:13px; color:var(--ok);"></span></div></header>
   <textarea id="concl" aria-label="Текст заключения" spellcheck="false"></textarea>
 </section>
 
 <section class="card hidden" aria-labelledby="h-meth">
-  <header><h2 id="h-meth">Методика расчёта</h2></header>
+  <header><div class="head-title"><span class="tile" style="--tile:#636366" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span><div class="head-text"><h2 id="h-meth">Методика расчёта</h2></div></div></header>
   <div class="method">
     <div style="display:grid; gap:8px;">
       <h3>Как считаются индексы</h3>
@@ -466,9 +478,9 @@ textarea#salConcl { width: 100%; min-height: 300px; font-family: var(--font-mono
 <div class="grid">
   <div style="display:grid; gap:20px;">
     <section class="card" aria-labelledby="h-sal-imp">
-      <header><h2 id="h-sal-imp">Загрузить бланк: стероиды в слюне</h2><span class="hint">Гемотест 2.80, 2.79, 2.75 и аналогичные панели: PDF, скан или фото</span></header>
+      <header><div class="head-title"><span class="tile" style="--tile:#007AFF" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-upload"/></svg></span><div class="head-text"><h2 id="h-sal-imp">Загрузить бланк: стероиды в слюне</h2><span class="hint">Гемотест 2.80, 2.79, 2.75 и аналогичные панели: PDF, скан или фото</span></div></div></header>
       <div class="drop" id="salDrop">
-        <div class="btns"><label class="btn primary" for="salFile" style="cursor:pointer;">Выбрать файл</label><input type="file" id="salFile" accept="application/pdf,.pdf,image/*" class="hidden"></div>
+        <div class="btns"><label class="btn primary" for="salFile" style="cursor:pointer;"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-upload"/></svg>Выбрать файл</label><input type="file" id="salFile" accept="application/pdf,.pdf,image/*" class="hidden"></div>
         <p>или перетащите файл сюда. Файл обрабатывается только в вашем браузере.</p>
       </div>
       <div class="imp-status hidden" id="salImpStatus" role="status" aria-live="polite"></div>
@@ -481,8 +493,8 @@ textarea#salConcl { width: 100%; min-height: 300px; font-family: var(--font-mono
     </section>
 
     <section class="card" aria-labelledby="h-sal-in">
-      <header><h2 id="h-sal-in">Стероидный профиль слюны</h2>
-        <div class="btns"><button class="btn" id="salClear" type="button">Очистить</button></div>
+      <header><div class="head-title"><span class="tile" style="--tile:#007AFF" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-droplet"/></svg></span><div class="head-text"><h2 id="h-sal-in">Стероидный профиль слюны</h2></div></div>
+        <div class="btns"><button class="btn" id="salClear" type="button"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg>Очистить</button></div>
       </header>
       <p class="hint" style="margin:0;">Пол, фаза цикла, возраст и ФИО общие с вкладкой «Калькулятор». Референсы зависят от лаборатории, метода и времени сбора: переносите их с бланка.</p>
       <div class="note warn hidden" id="salNoRef">Для части показателей не указан референс: оценка по ним не проводится.</div>
@@ -497,17 +509,17 @@ textarea#salConcl { width: 100%; min-height: 300px; font-family: var(--font-mono
 
   <div style="display:grid; gap:20px; align-content:start;">
     <section class="card" aria-labelledby="h-sal-f">
-      <header><h2 id="h-sal-f">Выводы</h2></header>
+      <header><div class="head-title"><span class="tile" style="--tile:#007AFF" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg></span><div class="head-text"><h2 id="h-sal-f">Выводы</h2></div></div></header>
       <ul id="salFind"></ul>
     </section>
     <section class="card" aria-labelledby="h-sal-r">
-      <header><h2 id="h-sal-r">Соотношения</h2></header>
+      <header><div class="head-title"><span class="tile" style="--tile:#30B0C7" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-ratio"/></svg></span><div class="head-text"><h2 id="h-sal-r">Соотношения</h2></div></div></header>
       <div class="tablewrap"><table id="tblSalRatio"><thead><tr><th>Индекс</th><th>Значение</th><th>Ориентир</th><th>Оценка</th></tr></thead><tbody id="salRatios"></tbody></table></div>
     </section>
   </div>
 </div>
 <section class="card" aria-labelledby="h-sal-c" style="margin-top:20px;">
-  <header><h2 id="h-sal-c">Проект заключения</h2><div class="btns"><button class="btn primary" id="salCopy" type="button">Скопировать текст</button><span id="salCopyMsg" style="font-size:13px; color:var(--ok);"></span></div></header>
+  <header><div class="head-title"><span class="tile" style="--tile:#5856D6" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-report"/></svg></span><div class="head-text"><h2 id="h-sal-c">Проект заключения</h2></div></div><div class="btns"><button class="btn primary" id="salCopy" type="button"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Скопировать текст</button><span id="salCopyMsg" style="font-size:13px; color:var(--ok);"></span></div></header>
   <p class="hint" style="margin:0;">Общее заключение: метаболиты эстрогенов, генетика и стероиды слюны вместе.</p>
   <textarea id="salConcl" aria-label="Текст заключения" spellcheck="false" readonly></textarea>
 </section>
@@ -515,8 +527,8 @@ textarea#salConcl { width: 100%; min-height: 300px; font-family: var(--font-mono
 
 <div id="tabSchema" class="tabpane hidden">
   <section class="card" aria-labelledby="h-schema">
-    <header><h2 id="h-schema">Схема стероидогенеза пациента</h2>
-      <div class="btns"><button class="btn primary" type="button" id="btnPng">Скачать PNG</button><button class="btn primary" type="button" id="btnPdf">Скачать PDF</button></div>
+    <header><div class="head-title"><span class="tile" style="--tile:#5856D6" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-pathway"/></svg></span><div class="head-text"><h2 id="h-schema">Схема стероидогенеза пациента</h2></div></div>
+      <div class="btns"><button class="btn primary" type="button" id="btnPng"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Скачать PNG</button><button class="btn primary" type="button" id="btnPdf"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Скачать PDF</button></div>
     </header>
     <div class="controls">
       <label class="f" for="scFio">ФИО пациента<input id="scFio" type="text" autocomplete="off" placeholder="Фамилия Имя Отчество"></label>
@@ -526,6 +538,7 @@ textarea#salConcl { width: 100%; min-height: 300px; font-family: var(--font-mono
     <div id="scMsg" role="status" aria-live="polite" style="font-size:13px;"></div>
     <div class="schema-scroll"><div id="schemaBox"></div></div>
   </section>
+</div>
 </div>
 </div>
 
